@@ -1,7 +1,7 @@
 diff -uNrp a/CMakeLists.txt b/CMakeLists.txt
---- a/CMakeLists.txt	2026-07-28 10:46:55.000000000 +0100
-+++ b/CMakeLists.txt	2026-07-30 09:37:15.966045698 +0100
-@@ -578,7 +578,7 @@ endforeach()
+--- a/CMakeLists.txt	2026-11-20 13:00:02.000000000 +0000
++++ b/CMakeLists.txt	2026-11-29 06:58:05.286103865 +0000
+@@ -572,7 +572,7 @@ endforeach()
  
  get_directory_property( ALL_TESTS TESTS )
  set_tests_properties( ${ALL_TESTS} PROPERTIES
@@ -11,8 +11,8 @@ diff -uNrp a/CMakeLists.txt b/CMakeLists.txt
  
  add_custom_target( run_tests USES_TERMINAL COMMAND ${CMAKE_CTEST_COMMAND} -C $<CONFIG> )
 diff -uNrp a/tests/wasm/run_tests.py b/tests/wasm/run_tests.py
---- a/tests/wasm/run_tests.py	2026-07-28 10:46:55.000000000 +0100
-+++ b/tests/wasm/run_tests.py	2026-07-30 09:37:51.790127053 +0100
+--- a/tests/wasm/run_tests.py	2026-11-20 13:00:02.000000000 +0000
++++ b/tests/wasm/run_tests.py	2026-11-29 06:58:48.830141435 +0000
 @@ -8,7 +8,7 @@ import time
  import logging
  import atexit
@@ -20,5 +20,5 @@ diff -uNrp a/tests/wasm/run_tests.py b/tests/wasm/run_tests.py
 -OUTPUT_TIMEOUT = 120
 +OUTPUT_TIMEOUT = 240
  
- caps = DesiredCapabilities.CHROME
- caps['goog:loggingPrefs'] = { 'browser':'ALL' }
+ opts = ChromeOptions()
+ opts.capabilities['goog:loggingPrefs'] = { 'browser':'ALL' }
