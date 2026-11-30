@@ -4,6 +4,8 @@ Version: 3.3.0
 
 %forgemeta
 
+%global toolchain clang
+
 Name:           vvdec
 Release:        %autorelease
 Summary:        The Fraunhofer Versatile Video Decoder
@@ -21,8 +23,7 @@ Patch0:        vvdec-increase-test-timeout.patch
 BuildRequires: cmake
 BuildRequires: ninja-build
 #ninja is faster
-BuildRequires: gcc
-BuildRequires: gcc-c++
+BuildRequires: clang
 BuildRequires: simde-devel
 
 Requires: %{name}-libs%{?_isa} = %{version}-%{release}
